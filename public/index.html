@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Angry Birds Mini</title>
+  <style>
+    html, body { height: 100%; margin: 0; background: #0e1525; color: #e6edf7; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji"; }
+    .wrap { display: grid; grid-template-rows: auto 1fr auto; height: 100%; }
+    header { padding: 10px 14px; display: flex; gap: 10px; align-items: center; backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+    header h1 { font-size: 16px; margin: 0; font-weight: 700; letter-spacing: .3px; }
+    header .btn { appearance: none; border: 0; padding: 8px 12px; border-radius: 14px; background: #1f2a44; color: #e6edf7; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+    header .btn:hover { filter: brightness(1.1); }
+    #hud { margin-left: auto; display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    #game { width: 100%; height: 100%; display: grid; place-items: center; }
+    canvas { width: min(1100px, 100%); height: calc(100% - 8px); max-height: 780px; border-radius: 16px; background: linear-gradient(#8fd0ff 0%, #bde5ff 40%, #ccecff 50%, #f3fbff 60%); box-shadow: 0 20px 80px rgba(0,0,0,.35); }
+    footer { padding: 10px 14px; font-size: 12px; opacity: .8; }
+    .pill { padding: 4px 10px; border-radius: 999px; background: #1f2a44; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🐦 Angry Birds Mini</h1>
+      <button id="reset" class="btn">Chơi lại</button>
+      <button id="next" class="btn">Màn mới</button>
+      <div id="hud">
+        <span class="pill">Điểm: <b id="score">0</b></span>
+        <span class="pill">Chim: <b id="birds">3</b></span>
+        <span class="pill">FPS: <b id="fps">60</b></span>
+      </div>
+    </header>
+    <div id="game"><canvas id="c" width="1100" height="700"></canvas></div>
+    <footer>
+      Kéo thả từ ná cao su để bắn. Giữ <b>Shift</b> để ngắm chậm. Dùng chuột hoặc chạm cảm ứng. Đạt ≥80 điểm để qua màn.
+    </footer>
+  </div>
+
+  <script>
+    // ----- Helpers -----
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    // ----- World setup -----
+    const canvas = document.getElementById('c');
